@@ -1,0 +1,35 @@
+source:
+  name: returns
+  schema: raw_retail
+  tables:
+    - name: stg_returns
+      file: data/returns.csv
+      primary_key: return_id
+      foreign_keys:
+        - column: order_id
+          references: raw_retail.orders(order_id)
+      columns:
+        - name: return_id
+          type: BIGINT
+          not_null: true
+          unique: true
+        - name: order_id
+          type: BIGINT
+          not_null: true
+        - name: product_id
+          type: BIGINT
+          not_null: true
+        - name: return_qty
+          type: INTEGER
+          not_null: true
+          min_value: 1
+        - name: refund_amount
+          type: NUMERIC(12,2)
+          not_null: true
+          min_value: 0.0
+        - name: return_status
+          type: VARCHAR(30)
+          not_null: true
+        - name: returned_at
+          type: TIMESTAMP
+          not_null: true
